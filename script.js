@@ -1,0 +1,370 @@
+/* =========================================================
+   Settings you can edit
+   ========================================================= */
+
+// Social links: paste the full https:// URL. An empty value hides that button.
+const FACEBOOK_URL = "";
+const INSTAGRAM_URL = "";
+const X_URL = "";
+const TIKTOK_URL = "";
+const TELEGRAM_URL = "";
+
+// Technology badges (shown as-is in both languages).
+const TECH = ["Python", "JavaScript", "HTML/CSS", "Automation"];
+
+/* =========================================================
+   All page text, in one place. "CodeFix Assistant" is never translated.
+   ========================================================= */
+const I18N = {
+  en: {
+    docTitle: "CodeFix Assistant | Bug fixing & Python automation",
+    metaDesc: "Debugging, script updates, Python automation and small custom tools — reviewed carefully before any work begins.",
+    skip: "Skip to content",
+    navLabel: "Sections",
+    langLabel: "Language",
+    navServices: "Services",
+    navWhy: "Why us",
+    navProcess: "How it works",
+    navFaq: "FAQ",
+    navContact: "Contact",
+
+    heroTitleA: "Broken code?",
+    heroTitleB: "Let's fix it.",
+    heroLead: "Debugging, script updates, Python automation and small custom tools — reviewed carefully before any work begins.",
+    ctaWhatsapp: "Message us on WhatsApp",
+    ctaProcess: "See how it works",
+    termTag: "Example",
+    termCaption: "Example: a Python function fails with a NameError, the typo is corrected, and the tests pass.",
+
+    servicesTitle: "Services",
+    s1t: "Bug fixing",
+    s1d: "We find and fix errors in your code.",
+    s2t: "Script updates",
+    s2d: "We edit and update your existing scripts.",
+    s3t: "Python & automation",
+    s3d: "Python scripts that handle repetitive tasks for you.",
+    s4t: "Small programs & tools",
+    s4d: "Custom small programs and tools built for your needs.",
+    techTitle: "Technologies we work with",
+
+    whyTitle: "Why CodeFix",
+    w1t: "Review first, price second",
+    w1d: "We review your request before agreeing on anything.",
+    w2t: "You own the code",
+    w2d: "Everything we deliver is fully yours.",
+    w3t: "Your code stays private",
+    w3d: "Your files are used only for your request.",
+    w4t: "Clear communication",
+    w4d: "You know the status at every step.",
+
+    processTitle: "How it works",
+    p1t: "Send the details",
+    p1d: "Describe what you need and attach the code or error message.",
+    p2t: "We review",
+    p2d: "We review what you sent and get back to you.",
+    p3t: "Agreement for larger projects",
+    p3d: "We review the full project and agree on scope, timeline and price before starting.",
+    p4t: "Work & delivery",
+    p4d: "We do the work and deliver it to you.",
+
+    faqTitle: "Frequently asked questions",
+    q1: "What should I send?",
+    a1: "A short description, the code or files, any error message, and what you expect it to do.",
+    q2: "How is the price decided?",
+    a2: "After we review your request. The price is agreed before any work starts.",
+    q3: "Which languages do you work with?",
+    a3: "Mainly Python, plus JavaScript and simple web pages (HTML/CSS).",
+    q4: "How long does it take?",
+    a4: "It depends on the size of the task. We give you an estimate after the review.",
+    q5: "Is my code safe with you?",
+    a5: "Yes. Your files stay private and are used only for your request.",
+
+    contactTitle: "Have code that needs fixing?",
+    contactText: "Tell us what you need — we'll review it and reply.",
+    socialLabel: "Social media",
+    facebook: "Facebook",
+    instagram: "Instagram",
+    x: "X",
+    tiktok: "TikTok",
+    telegram: "Telegram",
+    newTab: "(opens in a new tab)",
+    footer: "© 2026 CodeFix Assistant",
+  },
+
+  ar: {
+    docTitle: "CodeFix Assistant | إصلاح الأكواد وأتمتة بايثون",
+    metaDesc: "إصلاح الأخطاء، تعديل السكربتات، أتمتة بايثون، وأدوات صغيرة مخصصة — بمراجعة دقيقة قبل بدء أي عمل.",
+    skip: "انتقل إلى المحتوى",
+    navLabel: "أقسام الصفحة",
+    langLabel: "اللغة",
+    navServices: "الخدمات",
+    navWhy: "لماذا نحن",
+    navProcess: "طريقة العمل",
+    navFaq: "أسئلة شائعة",
+    navContact: "التواصل",
+
+    heroTitleA: "كودك لا يعمل؟",
+    heroTitleB: "نصلحه لك.",
+    heroLead: "إصلاح الأخطاء، تعديل السكربتات، أتمتة بايثون، وأدوات صغيرة مخصصة — بمراجعة دقيقة قبل بدء أي عمل.",
+    ctaWhatsapp: "راسلنا على واتساب",
+    ctaProcess: "شاهد طريقة العمل",
+    termTag: "مثال",
+    termCaption: "مثال: دالة بايثون تفشل بخطأ NameError، ثم يُصحَّح الخطأ الإملائي وتنجح الاختبارات.",
+
+    servicesTitle: "الخدمات",
+    s1t: "إصلاح الأخطاء",
+    s1d: "نكتشف أخطاء الكود ونصلحها.",
+    s2t: "تعديل السكربتات",
+    s2d: "نعدّل سكربتاتك الحالية ونحدّثها.",
+    s3t: "بايثون والأتمتة",
+    s3d: "سكربتات بايثون تنجز مهامك المتكررة تلقائياً.",
+    s4t: "برامج وأدوات صغيرة",
+    s4d: "نبني برامج وأدوات صغيرة حسب احتياجك.",
+    techTitle: "التقنيات التي نعمل بها",
+
+    whyTitle: "لماذا CodeFix",
+    w1t: "نراجع أولاً، ثم السعر",
+    w1d: "نراجع طلبك قبل الاتفاق على أي شيء.",
+    w2t: "الكود ملكك",
+    w2d: "كل ما نسلّمه ملكك بالكامل.",
+    w3t: "خصوصية كودك",
+    w3d: "ملفاتك تُستخدم لطلبك فقط.",
+    w4t: "تواصل واضح",
+    w4d: "تعرف حالة عملك في كل خطوة.",
+
+    processTitle: "طريقة العمل",
+    p1t: "أرسل التفاصيل",
+    p1d: "اكتب ما تحتاجه، وأرفق الكود أو رسالة الخطأ.",
+    p2t: "نراجع طلبك",
+    p2d: "نراجع ما أرسلته ونرد عليك.",
+    p3t: "اتفاق مسبق للمشاريع الكبيرة",
+    p3d: "نراجع المشروع كاملاً، ونتفق على المطلوب والمدة والسعر قبل البدء.",
+    p4t: "التنفيذ والتسليم",
+    p4d: "ننفّذ العمل ونسلّمه لك.",
+
+    faqTitle: "أسئلة شائعة",
+    q1: "ماذا أرسل؟",
+    a1: "وصفاً مختصراً، والكود أو الملفات، ورسالة الخطأ إن وجدت، وما تتوقع أن يفعله.",
+    q2: "كيف يُحدَّد السعر؟",
+    a2: "بعد مراجعة طلبك، ونتفق على السعر قبل بدء أي عمل.",
+    q3: "ما لغات البرمجة التي تعملون بها؟",
+    a3: "بايثون بشكل أساسي، إضافة إلى JavaScript وصفحات الويب البسيطة (HTML/CSS).",
+    q4: "كم يستغرق العمل؟",
+    a4: "حسب حجم المهمة، ونعطيك تقديراً بعد المراجعة.",
+    q5: "هل كودي آمن معكم؟",
+    a5: "نعم، ملفاتك تبقى خاصة وتُستخدم لطلبك فقط.",
+
+    contactTitle: "عندك كود يحتاج إصلاحاً؟",
+    contactText: "أخبرنا بما تحتاجه، وسنراجعه ونرد عليك.",
+    socialLabel: "حساباتنا",
+    facebook: "فيسبوك",
+    instagram: "إنستغرام",
+    x: "X",
+    tiktok: "تيك توك",
+    telegram: "تيليجرام",
+    newTab: "(يفتح في نافذة جديدة)",
+    footer: "© 2026 CodeFix Assistant",
+  },
+};
+
+/* =========================================================
+   Language
+   ========================================================= */
+const STORAGE_KEY = "codefix-lang";
+const root = document.documentElement;
+root.classList.add("js");
+
+const SOCIAL = [
+  { key: "facebook", url: FACEBOOK_URL },
+  { key: "instagram", url: INSTAGRAM_URL },
+  { key: "x", url: X_URL },
+  { key: "tiktok", url: TIKTOK_URL },
+  { key: "telegram", url: TELEGRAM_URL },
+];
+
+function pickInitialLanguage() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved === "en" || saved === "ar") return saved;
+  } catch (e) { /* storage unavailable */ }
+  const pref = (navigator.languages && navigator.languages[0]) || navigator.language || "en";
+  return pref.toLowerCase().startsWith("ar") ? "ar" : "en";
+}
+
+function renderSocial(t) {
+  const list = document.getElementById("social");
+  const items = SOCIAL.filter((s) => s.url.trim()).map((s) => {
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = s.url.trim();
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.textContent = t[s.key];
+    a.setAttribute("aria-label", t[s.key] + " " + t.newTab);
+    li.append(a);
+    return li;
+  });
+  list.replaceChildren(...items);
+  list.setAttribute("aria-label", t.socialLabel);
+  list.hidden = items.length === 0;
+}
+
+function setLanguage(lang) {
+  const t = I18N[lang];
+  root.lang = lang;
+  root.dir = lang === "ar" ? "rtl" : "ltr";
+  document.title = t.docTitle;
+  document.querySelector('meta[name="description"]').setAttribute("content", t.metaDesc);
+
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    el.textContent = t[el.dataset.i18n];
+  });
+  document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+    el.setAttribute("aria-label", t[el.dataset.i18nAria]);
+  });
+  document.querySelectorAll(".wa-link").forEach((a) => {
+    a.setAttribute("aria-label", t.ctaWhatsapp + " " + t.newTab);
+  });
+  document.querySelectorAll(".lang button").forEach((b) => {
+    b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
+  });
+  renderSocial(t);
+}
+
+document.querySelectorAll(".lang button").forEach((b) => {
+  b.addEventListener("click", () => {
+    setLanguage(b.dataset.lang);
+    try { localStorage.setItem(STORAGE_KEY, b.dataset.lang); } catch (e) { /* not saved */ }
+  });
+});
+
+/* =========================================================
+   Tech badges
+   ========================================================= */
+document.getElementById("tech-list").replaceChildren(
+  ...TECH.map((name) => {
+    const li = document.createElement("li");
+    li.textContent = name;
+    return li;
+  })
+);
+
+setLanguage(pickInitialLanguage());
+
+/* =========================================================
+   Reveal on scroll
+   ========================================================= */
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const revealEls = document.querySelectorAll(".reveal");
+
+revealEls.forEach((el) => {
+  const siblings = Array.from(el.parentElement.children).filter((c) => c.classList.contains("reveal"));
+  el.style.setProperty("--d", Math.min(siblings.indexOf(el), 4) * 0.08 + "s");
+});
+
+if (reduceMotion) {
+  revealEls.forEach((el) => el.classList.add("in"));
+} else {
+  let pending = Array.from(revealEls);
+  let ticking = false;
+  const check = () => {
+    ticking = false;
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    const limit = atBottom ? Infinity : window.innerHeight * 0.94;
+    pending = pending.filter((el) => {
+      if (el.getBoundingClientRect().top < limit) { el.classList.add("in"); return false; }
+      return true;
+    });
+    if (!pending.length) {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    }
+  };
+  const onScroll = () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(check); }
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  check();
+}
+
+/* =========================================================
+   Terminal demo (always English code). Types once, then stops.
+   Each line: [mode, [[class, text], ...]]   mode: "type" | "print"
+   ========================================================= */
+const TERMINAL = [
+  ["type",  [["t-prompt", "$ "], ["t-cmd", "cat stats.py"]]],
+  ["print", [["t-kw", "def "], ["t-fn", "average"], ["", "(nums):"]]],
+  ["print", [["", "    "], ["t-kw", "return "], ["", "sum(nums) / len(num)"]]],
+  ["type",  [["t-prompt", "$ "], ["t-cmd", "python stats.py"]]],
+  ["print", [["t-err", "Traceback (most recent call last):"]]],
+  ["print", [["t-com", '  File "stats.py", line 2, in average']]],
+  ["print", [["t-err", "NameError: name 'num' is not defined"]]],
+  ["type",  [["t-com", "# fix: typo in variable name"]]],
+  ["print", [["t-del", "-    return sum(nums) / len(num)"]]],
+  ["print", [["t-add", "+    return sum(nums) / len(nums)"]]],
+  ["type",  [["t-prompt", "$ "], ["t-cmd", "pytest -q"]]],
+  ["print", [["t-ok", "✓ tests passed"]]],
+];
+
+(function runTerminal() {
+  const code = document.getElementById("term-code");
+  const cursor = document.createElement("span");
+  cursor.className = "cursor";
+
+  function span(cls, text) {
+    const s = document.createElement("span");
+    if (cls) s.className = cls;
+    s.textContent = text;
+    return s;
+  }
+
+  if (reduceMotion) {
+    TERMINAL.forEach(([, parts], i) => {
+      parts.forEach(([cls, text]) => code.append(span(cls, text)));
+      if (i < TERMINAL.length - 1) code.append("\n");
+    });
+    return;
+  }
+
+  let line = 0;
+  code.append(cursor);
+
+  function nextLine() {
+    if (line >= TERMINAL.length) return;
+    const [mode, parts] = TERMINAL[line];
+    if (line > 0) code.insertBefore(document.createTextNode("\n"), cursor);
+
+    if (mode === "print") {
+      parts.forEach(([cls, text]) => code.insertBefore(span(cls, text), cursor));
+      line++;
+      setTimeout(nextLine, 260);
+      return;
+    }
+
+    // "type": prompt prints instantly, the rest is typed character by character
+    let p = 0;
+    let c = 0;
+    let current = null;
+    function typeChar() {
+      if (p >= parts.length) {
+        line++;
+        setTimeout(nextLine, 450);
+        return;
+      }
+      const [cls, text] = parts[p];
+      if (!current) { current = span(cls, ""); code.insertBefore(current, cursor); }
+      if (cls === "t-prompt") {
+        current.textContent = text;
+        c = text.length;
+      } else {
+        current.textContent += text[c++];
+      }
+      if (c >= text.length) { p++; c = 0; current = null; }
+      setTimeout(typeChar, cls === "t-prompt" ? 120 : 38 + Math.random() * 40);
+    }
+    typeChar();
+  }
+
+  setTimeout(nextLine, 700);
+})();
