@@ -316,8 +316,8 @@ html[dir="rtl"] .grad { background-image: linear-gradient(270deg, var(--accent),
 .t-kw { color: #ff9bd2; }
 .t-fn { color: var(--accent-2); }
 .t-err { color: var(--danger); }
-.t-del { color: var(--danger); background: rgba(255, 123, 114, .1); display: inline-block; min-width: 100%; }
-.t-add { color: var(--accent); background: rgba(61, 220, 151, .1); display: inline-block; min-width: 100%; }
+.t-del { color: var(--danger); background: rgba(255, 123, 114, .1); display: inline-block; min-width: calc(100% - 1em); }
+.t-add { color: var(--accent); background: rgba(61, 220, 151, .1); display: inline-block; min-width: calc(100% - 1em); }
 .t-ok { color: var(--accent); font-weight: 700; }
 .cursor {
   display: inline-block;
@@ -525,6 +525,78 @@ html[dir="rtl"] .dlg-desc, html[dir="rtl"] .dlg-list li { font-size: 1.125rem; l
 .badges li::before { content: "#"; color: var(--accent-2); margin-inline-end: .2rem; }
 .badges li:hover { border-color: var(--accent-2); transform: translateY(-2px); }
 
+/* About */
+.about { display: grid; gap: 2rem; align-items: start; }
+.about-text h2 { margin-block-end: 1.25rem; }
+.about-text > p:not(.eyebrow):not(.about-motto) {
+  max-width: 40rem;
+  color: var(--muted);
+  font-size: 1.05rem;
+  margin-block-end: 1rem;
+}
+.about-motto {
+  display: flex;
+  align-items: baseline;
+  gap: .75rem;
+  margin-block-start: 1.75rem;
+  padding: 1rem 1.25rem;
+  border-inline-start: 3px solid var(--accent);
+  border-radius: 0 12px 12px 0;
+  background: linear-gradient(90deg, rgba(61, 220, 151, .12), rgba(142, 168, 255, .04) 70%, transparent);
+  color: var(--text);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+html[dir="rtl"] .about-motto {
+  border-radius: 12px 0 0 12px;
+  background: linear-gradient(270deg, rgba(61, 220, 151, .12), rgba(142, 168, 255, .04) 70%, transparent);
+}
+.about-motto-mark { flex: none; color: var(--accent); font: 700 1rem/1 var(--mono); }
+
+.about-card {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, #0c1219, #090e14);
+  box-shadow: 0 30px 70px -35px rgba(0, 0, 0, .9), 0 0 50px -25px rgba(142, 168, 255, .3);
+  overflow: hidden;
+}
+.about-card-bar {
+  direction: ltr;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .65rem 1rem;
+  border-bottom: 1px solid var(--border);
+  background: rgba(255, 255, 255, .02);
+}
+.about-card-file { color: var(--dim); font: .78rem var(--mono); }
+.about-card h3 { padding: 1.25rem 1.5rem .5rem; color: var(--accent-2); font-size: 1rem; }
+.audience { display: grid; gap: .6rem; padding: .5rem 1.5rem 1.5rem; }
+.audience li {
+  display: flex;
+  align-items: center;
+  gap: .9rem;
+  padding: .75rem .9rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(14, 21, 29, .7);
+  font-weight: 600;
+  transition: border-color .25s, transform .25s var(--ease), background-color .25s;
+}
+.audience li:hover { border-color: rgba(61, 220, 151, .45); background: var(--surface-2); transform: translateX(4px); }
+html[dir="rtl"] .audience li:hover { transform: translateX(-4px); }
+.aud-ico {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 10px;
+  border: 1px solid rgba(61, 220, 151, .3);
+  background: rgba(61, 220, 151, .08);
+}
+.aud-ico svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
 /* Why */
 .why { display: grid; gap: 1rem; }
 .why-item {
@@ -592,7 +664,8 @@ html[dir="rtl"] .step:not(:last-child)::after { transform: translateX(50%); }
 html[dir="rtl"] .card p,
 html[dir="rtl"] .why-item p,
 html[dir="rtl"] .step p,
-html[dir="rtl"] .faq details p { font-size: 1.125rem; line-height: 1.8; }
+html[dir="rtl"] .faq details p,
+html[dir="rtl"] .about-text > p:not(.eyebrow):not(.about-motto) { font-size: 1.125rem; line-height: 1.8; }
 
 /* FAQ */
 .faq { display: grid; gap: .75rem; }
@@ -709,6 +782,7 @@ html[dir="rtl"] .faq details p { font-size: 1.125rem; line-height: 1.8; }
   nav { display: block; }
   .hero { grid-template-columns: 1.05fr 1fr; gap: 3.5rem; padding-block: 5.5rem 6rem; }
   .cards { grid-template-columns: repeat(4, 1fr); }
+  .about { grid-template-columns: 1.4fr 1fr; gap: 3.5rem; align-items: center; }
 
   .timeline { --gap: 1.5rem; grid-template-columns: repeat(4, 1fr); }
   .step { padding-inline-start: 0; padding-block-start: 3.75rem; }
