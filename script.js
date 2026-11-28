@@ -9,6 +9,9 @@ const X_URL = "";
 const TIKTOK_URL = "";
 const TELEGRAM_URL = "";
 
+// WhatsApp number (international format, digits only).
+const WHATSAPP_NUMBER = "218922195158";
+
 // Technology badges (shown as-is in both languages).
 const TECH = ["Python", "JavaScript", "HTML/CSS", "Automation"];
 
@@ -37,15 +40,44 @@ const I18N = {
     termCaption: "Example: a Python function fails with a NameError, the typo is corrected, and the tests pass.",
 
     servicesTitle: "Services",
-    s1t: "Bug fixing",
-    s1d: "We find and fix errors in your code.",
-    s2t: "Script updates",
-    s2d: "We edit and update your existing scripts.",
-    s3t: "Python & automation",
-    s3d: "Python scripts that handle repetitive tasks for you.",
-    s4t: "Small programs & tools",
-    s4d: "Custom small programs and tools built for your needs.",
+    bugT: "Bug fixing",
+    bugD: "We find and fix errors in your code.",
+    scriptT: "Script updates",
+    scriptD: "We edit and update your existing scripts.",
+    autoT: "Python & automation",
+    autoD: "Python scripts that handle repetitive tasks for you.",
+    toolT: "Small programs & tools",
+    toolD: "Custom small programs and tools built for your needs.",
+    largeT: "Larger project",
+    largeD: "We review the full project first, then agree on scope, timeline and price before any work starts.",
     techTitle: "Technologies we work with",
+
+    // Service dialogs
+    whatToSend: "What to send",
+    requestWa: "Request on WhatsApp",
+    close: "Close",
+    svc: {
+      bug: {
+        send: ["The code or file", "The full error message", "What the code should do"],
+        msg: "[Bug fix]\nLanguage:\nProblem:\nError message:\n(I'll attach the code)",
+      },
+      script: {
+        send: ["The current script", "The change you need in detail"],
+        msg: "[Script update]\nLanguage:\nWhat the script does now:\nWhat I want changed:",
+      },
+      auto: {
+        send: ["A description of the repetitive task", "Sample files or data"],
+        msg: "[Automation]\nThe task I repeat:\nHow often:\nFiles/data involved:",
+      },
+      tool: {
+        send: ["What the tool should do", "Which device or system"],
+        msg: "[Small tool]\nWhat it should do:\nDevice/system:\nAny examples:",
+      },
+      large: {
+        send: ["The project idea", "Required features", "Any existing files or designs"],
+        msg: "[Larger project]\nProject idea:\nMain features:\nExisting files/designs:",
+      },
+    },
 
     whyTitle: "Why CodeFix",
     w1t: "Review first, price second",
@@ -112,15 +144,44 @@ const I18N = {
     termCaption: "مثال: دالة بايثون تفشل بخطأ NameError، ثم يُصحَّح الخطأ الإملائي وتنجح الاختبارات.",
 
     servicesTitle: "الخدمات",
-    s1t: "إصلاح الأخطاء",
-    s1d: "نكتشف أخطاء الكود ونصلحها.",
-    s2t: "تعديل السكربتات",
-    s2d: "نعدّل سكربتاتك الحالية ونحدّثها.",
-    s3t: "بايثون والأتمتة",
-    s3d: "سكربتات بايثون تنجز مهامك المتكررة تلقائياً.",
-    s4t: "برامج وأدوات صغيرة",
-    s4d: "نبني برامج وأدوات صغيرة حسب احتياجك.",
+    bugT: "إصلاح الأخطاء",
+    bugD: "نكتشف أخطاء الكود ونصلحها.",
+    scriptT: "تعديل السكربتات",
+    scriptD: "نعدّل سكربتاتك الحالية ونحدّثها.",
+    autoT: "بايثون والأتمتة",
+    autoD: "سكربتات بايثون تنجز مهامك المتكررة تلقائياً.",
+    toolT: "برامج وأدوات صغيرة",
+    toolD: "نبني برامج وأدوات صغيرة حسب احتياجك.",
+    largeT: "مشروع كبير",
+    largeD: "نراجع المشروع كاملاً أولاً، ثم نتفق على المطلوب والمدة والسعر قبل بدء أي عمل.",
     techTitle: "التقنيات التي نعمل بها",
+
+    // نوافذ الخدمات
+    whatToSend: "ماذا ترسل",
+    requestWa: "اطلب عبر واتساب",
+    close: "إغلاق",
+    svc: {
+      bug: {
+        send: ["الكود أو الملف", "رسالة الخطأ كاملة", "ما المتوقع أن يفعله الكود"],
+        msg: "[إصلاح خطأ]\nلغة البرمجة:\nالمشكلة:\nرسالة الخطأ:\n(سأرفق الكود)",
+      },
+      script: {
+        send: ["السكربت الحالي", "التعديل المطلوب بالتفصيل"],
+        msg: "[تعديل سكربت]\nلغة البرمجة:\nماذا يفعل السكربت الآن:\nالتعديل المطلوب:",
+      },
+      auto: {
+        send: ["وصف المهمة المتكررة", "أمثلة على الملفات أو البيانات"],
+        msg: "[أتمتة]\nالمهمة التي أكررها:\nكم مرة:\nالملفات أو البيانات:",
+      },
+      tool: {
+        send: ["ماذا يجب أن تفعل الأداة", "على أي جهاز أو نظام"],
+        msg: "[أداة صغيرة]\nماذا يجب أن تفعل:\nالجهاز أو النظام:\nأمثلة إن وجدت:",
+      },
+      large: {
+        send: ["فكرة المشروع", "الميزات المطلوبة", "أي ملفات أو تصميمات موجودة"],
+        msg: "[مشروع كبير]\nفكرة المشروع:\nالميزات الأساسية:\nملفات أو تصميمات موجودة:",
+      },
+    },
 
     whyTitle: "لماذا CodeFix",
     w1t: "نراجع أولاً، ثم السعر",
@@ -229,7 +290,63 @@ function setLanguage(lang) {
     b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
   });
   renderSocial(t);
+  if (dialog.open) renderDialog(dialog.dataset.service);
 }
+
+/* =========================================================
+   Service dialogs
+   ========================================================= */
+const dialog = document.getElementById("svc-dialog");
+let dialogOpener = null;
+
+function waUrl(text) {
+  return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text);
+}
+
+function renderDialog(id) {
+  const t = I18N[root.lang];
+  const s = t.svc[id];
+  const card = document.querySelector('.card-btn[data-service="' + id + '"]').closest(".card");
+  dialog.dataset.service = id;
+  document.getElementById("dlg-icon").textContent = card.querySelector(".icon").textContent;
+  document.getElementById("dlg-title").textContent = t[id + "T"];
+  document.getElementById("dlg-desc").textContent = t[id + "D"];
+  document.getElementById("dlg-list").replaceChildren(
+    ...s.send.map((item) => {
+      const li = document.createElement("li");
+      li.textContent = item;
+      return li;
+    })
+  );
+  const wa = document.getElementById("dlg-wa");
+  wa.href = waUrl(s.msg);
+  wa.setAttribute("aria-label", t.requestWa + " " + t.newTab);
+}
+
+document.querySelectorAll(".card-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    dialogOpener = btn;
+    renderDialog(btn.dataset.service);
+    dialog.showModal();
+  });
+});
+
+dialog.querySelector(".dlg-close").addEventListener("click", () => dialog.close());
+
+// Click on the backdrop (outside the inner panel) closes the dialog.
+// Both press and release must be on the backdrop, so a text selection
+// dragged out of the panel doesn't close it.
+let pressedBackdrop = false;
+dialog.addEventListener("pointerdown", (e) => { pressedBackdrop = e.target === dialog; });
+dialog.addEventListener("click", (e) => {
+  if (e.target === dialog && pressedBackdrop) dialog.close();
+  pressedBackdrop = false;
+});
+
+// Esc closes natively; always return focus to the card that opened it.
+dialog.addEventListener("close", () => {
+  if (dialogOpener) dialogOpener.focus();
+});
 
 document.querySelectorAll(".lang button").forEach((b) => {
   b.addEventListener("click", () => {

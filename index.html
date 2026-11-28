@@ -86,23 +86,35 @@
       <ul class="cards">
         <li class="card reveal">
           <span class="icon" dir="ltr" aria-hidden="true">!=</span>
-          <h3 data-i18n="s1t">Bug fixing</h3>
-          <p data-i18n="s1d">We find and fix errors in your code.</p>
+          <h3><button type="button" class="card-btn" data-service="bug" aria-haspopup="dialog" aria-describedby="d-bug" data-i18n="bugT">Bug fixing</button></h3>
+          <p id="d-bug" data-i18n="bugD">We find and fix errors in your code.</p>
+          <span class="card-arrow" aria-hidden="true"></span>
         </li>
         <li class="card reveal">
           <span class="icon" dir="ltr" aria-hidden="true">++</span>
-          <h3 data-i18n="s2t">Script updates</h3>
-          <p data-i18n="s2d">We edit and update your existing scripts.</p>
+          <h3><button type="button" class="card-btn" data-service="script" aria-haspopup="dialog" aria-describedby="d-script" data-i18n="scriptT">Script updates</button></h3>
+          <p id="d-script" data-i18n="scriptD">We edit and update your existing scripts.</p>
+          <span class="card-arrow" aria-hidden="true"></span>
         </li>
         <li class="card reveal">
           <span class="icon" dir="ltr" aria-hidden="true">&gt;&gt;&gt;</span>
-          <h3 data-i18n="s3t">Python &amp; automation</h3>
-          <p data-i18n="s3d">Python scripts that handle repetitive tasks for you.</p>
+          <h3><button type="button" class="card-btn" data-service="auto" aria-haspopup="dialog" aria-describedby="d-auto" data-i18n="autoT">Python &amp; automation</button></h3>
+          <p id="d-auto" data-i18n="autoD">Python scripts that handle repetitive tasks for you.</p>
+          <span class="card-arrow" aria-hidden="true"></span>
         </li>
         <li class="card reveal">
           <span class="icon" dir="ltr" aria-hidden="true">{ }</span>
-          <h3 data-i18n="s4t">Small programs &amp; tools</h3>
-          <p data-i18n="s4d">Custom small programs and tools built for your needs.</p>
+          <h3><button type="button" class="card-btn" data-service="tool" aria-haspopup="dialog" aria-describedby="d-tool" data-i18n="toolT">Small programs &amp; tools</button></h3>
+          <p id="d-tool" data-i18n="toolD">Custom small programs and tools built for your needs.</p>
+          <span class="card-arrow" aria-hidden="true"></span>
+        </li>
+        <li class="card card-wide reveal">
+          <span class="icon" dir="ltr" aria-hidden="true">[ ]</span>
+          <div class="card-body">
+            <h3><button type="button" class="card-btn" data-service="large" aria-haspopup="dialog" aria-describedby="d-large" data-i18n="largeT">Larger project</button></h3>
+            <p id="d-large" data-i18n="largeD">We review the full project first, then agree on scope, timeline and price before any work starts.</p>
+          </div>
+          <span class="card-arrow" aria-hidden="true"></span>
         </li>
       </ul>
 
@@ -220,6 +232,25 @@
       </div>
     </section>
   </main>
+
+  <dialog id="svc-dialog" class="dlg" aria-labelledby="dlg-title" aria-describedby="dlg-desc">
+    <div class="dlg-inner">
+      <div class="dlg-head">
+        <span id="dlg-icon" class="icon" dir="ltr" aria-hidden="true"></span>
+        <button type="button" class="dlg-close" data-i18n-aria="close" aria-label="Close">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <h2 id="dlg-title"></h2>
+      <p id="dlg-desc" class="dlg-desc"></p>
+      <h3 class="dlg-sub" data-i18n="whatToSend">What to send</h3>
+      <ul id="dlg-list" class="dlg-list"></ul>
+      <a id="dlg-wa" class="btn btn-primary dlg-wa" href="https://wa.me/218922195158" target="_blank" rel="noopener noreferrer">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        <span data-i18n="requestWa">Request on WhatsApp</span>
+      </a>
+    </div>
+  </dialog>
 
   <footer class="foot">
     <div class="wrap">
