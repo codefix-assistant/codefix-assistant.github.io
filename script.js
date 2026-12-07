@@ -7,7 +7,7 @@ const FACEBOOK_URL = "";
 const INSTAGRAM_URL = "";
 const X_URL = "";
 const TIKTOK_URL = "";
-const TELEGRAM_URL = "";
+const TELEGRAM_URL = "https://t.me/CFix24Bot";
 
 // WhatsApp number (international format, digits only).
 const WHATSAPP_NUMBER = "218922195158";
@@ -36,6 +36,7 @@ const I18N = {
     heroTitleB: "Let's fix it.",
     heroLead: "Debugging, script updates, Python automation and small custom tools — reviewed carefully before any work begins.",
     ctaWhatsapp: "Message us on WhatsApp",
+    ctaTelegram: "Message us on Telegram",
     ctaProcess: "See how it works",
     termTag: "Example",
     termCaption: "Example: a Python function fails with a NameError, the typo is corrected, and the tests pass.",
@@ -129,7 +130,6 @@ const I18N = {
     instagram: "Instagram",
     x: "X",
     tiktok: "TikTok",
-    telegram: "Telegram",
     newTab: "(opens in a new tab)",
     footer: "© 2026 CodeFix Assistant",
   },
@@ -151,6 +151,7 @@ const I18N = {
     heroTitleB: "نصلحه لك.",
     heroLead: "إصلاح الأخطاء، تعديل السكربتات، أتمتة بايثون، وأدوات صغيرة مخصصة — بمراجعة دقيقة قبل بدء أي عمل.",
     ctaWhatsapp: "راسلنا على واتساب",
+    ctaTelegram: "راسلنا على تيليجرام",
     ctaProcess: "شاهد طريقة العمل",
     termTag: "مثال",
     termCaption: "مثال: دالة بايثون تفشل بخطأ NameError، ثم يُصحَّح الخطأ الإملائي وتنجح الاختبارات.",
@@ -244,7 +245,6 @@ const I18N = {
     instagram: "إنستغرام",
     x: "X",
     tiktok: "تيك توك",
-    telegram: "تيليجرام",
     newTab: "(يفتح في نافذة جديدة)",
     footer: "© 2026 CodeFix Assistant",
   },
@@ -262,7 +262,6 @@ const SOCIAL = [
   { key: "instagram", url: INSTAGRAM_URL },
   { key: "x", url: X_URL },
   { key: "tiktok", url: TIKTOK_URL },
-  { key: "telegram", url: TELEGRAM_URL },
 ];
 
 function pickInitialLanguage() {
@@ -308,6 +307,10 @@ function setLanguage(lang) {
   document.querySelectorAll(".wa-link").forEach((a) => {
     a.setAttribute("aria-label", t.ctaWhatsapp + " " + t.newTab);
   });
+  const tg = document.getElementById("tg-link");
+  tg.hidden = !TELEGRAM_URL;
+  tg.href = TELEGRAM_URL;
+  tg.setAttribute("aria-label", t.ctaTelegram + " " + t.newTab);
   document.querySelectorAll(".lang button").forEach((b) => {
     b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
   });

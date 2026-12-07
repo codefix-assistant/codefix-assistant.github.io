@@ -736,6 +736,8 @@ html[dir="rtl"] .about-text > p:not(.eyebrow):not(.about-motto) { font-size: 1.1
 .cta h2 { margin-block-end: .85rem; }
 .cta-text { max-width: 32rem; margin: 0 auto 2rem; color: var(--muted); font-size: 1.1rem; }
 .cta .btn-xl { width: min(100%, 24rem); }
+.cta-tg { width: min(100%, 24rem); margin-block-start: .75rem; }
+@media (min-width: 48rem) { .cta .btn-xl { vertical-align: middle; } .cta-tg { width: auto; margin-block-start: 0; margin-inline-start: .75rem; vertical-align: middle; } }
 
 .social { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-block-start: 1.75rem; }
 .social a {
